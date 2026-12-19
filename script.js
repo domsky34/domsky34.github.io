@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const typewriter = document.getElementById("typewriter");
-  const text = "Don-Styron FRAGONARD – Cybersecurity | Pentest | DevSecOps";
+  const text = "Domsky – Cybersecurity | Pentest | DevSecOps";
 
   // Sécurité : si l'élément existe bien
   if (!typewriter) return;

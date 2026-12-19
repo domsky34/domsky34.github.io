@@ -1,5 +1,5 @@
 body {
-  background-image: url('assets/img/background.jpg');
+  background-color: #101b29;
   background-size: cover;
   background-attachment: fixed;
   background-position: center;
@@ -87,14 +87,7 @@ nav.main-nav a:hover {
   margin-bottom: 0.4rem;
 }
 
-.profil-img {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 2px solid #60a5fa;
-  margin: 1rem auto;
-  display: block;
-}
+
 
 .project-cards {
   display: flex;
