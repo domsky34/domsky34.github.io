@@ -368,7 +368,8 @@ const projects = [
     ],
     "summary": "Intégrer un stockage partagé à une infrastructure virtualisée.",
     "context": "Projet de formation : PoC datacenter avec FreeNAS/ZFS/iSCSI.",
-    "evidence": "Ajouter le schéma de stockage et les vérifications de disponibilité."
+    "evidence": "Architecture stockage, capacité illustrative et critères de validation.",
+    "caseStudy": "projects/infra-zfs-iscsi.html"
   },
   {
     "id": 28,
@@ -397,7 +398,8 @@ const projects = [
     ],
     "summary": "Configurer la séparation logique des réseaux.",
     "context": "Expérience en environnement IT : VLAN, routage, VTP et LACP.",
-    "evidence": "Présenter un plan d'adressage fictif et les tests de communication autorisée."
+    "evidence": "Plan VLAN fictif, matrice de flux et tests proposés.",
+    "caseStudy": "projects/infra-segmentation-vlan.html"
   },
   {
     "id": 30,
@@ -424,7 +426,8 @@ const projects = [
     ],
     "summary": "Suivre les incidents et les équipements informatiques.",
     "context": "Expériences de support et travaux de projet de formation.",
-    "evidence": "Documenter un workflow de tickets fictifs et une procédure de prise en charge."
+    "evidence": "Workflow de tickets, inventaire et priorisation fictifs.",
+    "caseStudy": "projects/infra-glpi-itsm.html"
   },
   {
     "id": 32,
@@ -466,7 +469,8 @@ const projects = [
     ],
     "summary": "Identifier les axes d'amélioration de la sécurité.",
     "context": "Projet de formation : évaluation de maturité cybersécurité.",
-    "evidence": "Documenter une grille d'évaluation illustrative et un plan d'amélioration."
+    "evidence": "Grille inspirée du NIST CSF 2.0, profil synthétique et plan d’action.",
+    "caseStudy": "projects/grc-maturite-ssi.html"
   },
   {
     "id": 35,
@@ -537,7 +541,8 @@ const projects = [
     ],
     "summary": "Structurer les rôles et les circuits de décision.",
     "context": "Projet de formation : participation aux démarches de gestion de crise.",
-    "evidence": "Publier une trame d'exercice, des décisions fictives et un retour d'expérience."
+    "evidence": "Exercice sur table fictif, main courante et critères de retour d’expérience.",
+    "caseStudy": "projects/grc-gestion-crise.html"
   },
   {
     "id": 40,
