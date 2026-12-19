@@ -232,7 +232,8 @@ const projects = [
     ],
     "summary": "Identifier des écarts de configuration et contribuer au durcissement.",
     "context": "Projet de formation : audit de sécurité Active Directory.",
-    "evidence": "Décrire la méthode, les constats anonymisés et les recommandations priorisées."
+    "evidence": "Méthode d’audit, schéma pédagogique, exemples simulés de constats et plan de validation. Les données originales restent privées.",
+    "caseStudy": "projects/audit-active-directory.html"
   },
   {
     "id": 18,
