@@ -68,7 +68,8 @@ const projects = [
     ],
     "summary": "Collecte et recherche de journaux techniques.",
     "context": "Projet de formation : travaux autour de Wazuh, Kibana, Beats et Elastic.",
-    "evidence": "Ajouter un schéma de collecte, une requête de recherche et les sources couvertes."
+    "evidence": "Architecture de collecte, événements fictifs, requête KQL illustrative et critères de qualité.",
+    "caseStudy": "projects/soc-elk-centralisation.html"
   },
   {
     "id": 6,
@@ -152,7 +153,8 @@ const projects = [
     ],
     "summary": "Déployer une infrastructure reproductible de test avec permissions minimales.",
     "context": "Laboratoire prévu sur un compte AWS dédié au test.",
-    "evidence": "Conserver le code IaC, les tests de configuration et les instructions de suppression des ressources."
+    "evidence": "Architecture IaC, contrôles de configuration, gestion de l’état et validation prévue.",
+    "caseStudy": "projects/cloud-terraform-aws.html"
   },
   {
     "id": 12,
@@ -180,7 +182,8 @@ const projects = [
     ],
     "summary": "Évaluer le traitement d'alertes cloud dans un laboratoire AWS.",
     "context": "Projet prévu, sans revendiquer de déploiement réalisé.",
-    "evidence": "Joindre des événements de test, une classification et les coûts observés."
+    "evidence": "Chaîne de qualification, scénarios synthétiques et plan de validation GuardDuty.",
+    "caseStudy": "projects/cloud-guardduty-detection.html"
   },
   {
     "id": 14,
@@ -194,7 +197,8 @@ const projects = [
     ],
     "summary": "Prototyper une orchestration d'événements et de réponses non destructives.",
     "context": "Approfondissement pratique du sujet de recherche, à réaliser.",
-    "evidence": "Tester des événements synthétiques, les erreurs, les logs et la validation manuelle."
+    "evidence": "Architecture de réponse, tests d’idempotence et procédure d’approbation ; prototype à réaliser.",
+    "caseStudy": "projects/cloud-lambda-eventbridge.html"
   },
   {
     "id": 15,
@@ -208,20 +212,23 @@ const projects = [
     ],
     "summary": "Intégrer des contrôles de sécurité au cycle de développement.",
     "context": "Projet à réaliser dans un dépôt de laboratoire.",
-    "evidence": "Publier le workflow, les contrôles et les sorties de tests."
+    "evidence": "Plan de pipeline, matrice des contrôles et protocole de tests négatifs ; exécution à réaliser.",
+    "caseStudy": "projects/devsecops-cicd.html"
   },
   {
     "id": 16,
     "category": "Cloud",
     "status": "plan",
-    "title": "Sécurité des conteneurs",
+    "title": "Sécurité Docker et Kubernetes",
     "tags": [
       "Docker",
+      "Kubernetes",
       "Trivy"
     ],
-    "summary": "Analyser les images et réduire les vulnérabilités de dépendances.",
+    "summary": "Durcir les images, les workloads et les politiques de déploiement.",
     "context": "Laboratoire à réaliser sur images de démonstration.",
-    "evidence": "Comparer les constats avant/après correction, sans exposer de secrets."
+    "evidence": "Deux volets Docker/Kubernetes, matrice de durcissement et tests d’admission prévus.",
+    "caseStudy": "projects/devsecops-docker-kubernetes.html"
   },
   {
     "id": 17,
