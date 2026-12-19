@@ -15,7 +15,7 @@ function openProject(p,button){
  const cat=create("p","eyebrow",labels[p.category]);detail.append(cat,create("h2","",p.title));detail.querySelector("h2").id="detail-title";
  detail.append(create("span","state "+p.status,statusLabels[p.status]),taglist(p));
  detail.append(create("h3","","Problématique"),create("p","",p.summary),create("h3","","Contexte et contribution"),create("p","",p.context),create("h3","","Documentation et preuves à réunir"),create("p","",p.evidence));
- detail.append(create("p","notice",p.status==="parcours"?"Fiche issue du parcours : documentation, preuves techniques et résultats restent à compléter et à valider avant publication définitive.":"Projet prévu ou à approfondir : aucune réalisation ni résultat n'est revendiqué."));
+ detail.append(create("p","notice",p.status==="parcours"?"Fiche issue du parcours : étude disponible ; vérifier les contributions et preuves dans chaque fiche.":"Projet prévu ou à approfondir : aucune réalisation ni résultat n'est revendiqué."));
  if(p.caseStudy){const link=create("a","primary","Lire l’étude de cas complète ↗");link.href=p.caseStudy;detail.append(link);}
  dialog.showModal();document.querySelector("#close").focus();
 }
@@ -28,7 +28,7 @@ function render(){
   const b=create("button","project");b.type="button";
   const top=create("div","project-top");top.append(create("span","category",labels[p.category]),create("span","state "+p.status,statusLabels[p.status]));
   b.append(top,create("h3","",p.title),create("p","",p.summary),taglist(p),create("span","open-label","Ouvrir la fiche ↗"));
-  if(p.caseStudy)b.querySelector(".open-label").textContent="Étude de cas détaillée ↗";
+  if(p.caseStudy)b.querySelector(".open-label").textContent="Ouvrir l’aperçu ↗";
   b.addEventListener("click",()=>openProject(p,b));grid.append(b);
  }
  if(!items.length)grid.append(create("p","empty","Aucun projet trouvé. Essaie un autre mot-clé ou filtre."));
