@@ -10,7 +10,7 @@ const projects = [
       "SIEM"
     ],
     "summary": "Centralisation et analyse des événements de sécurité.",
-    "context": "Stage M1 : déploiement d'une solution SIEM et exploitation des journaux.",
+    "context": "Projet de formation : déploiement d'une solution SIEM et exploitation des journaux.",
     "evidence": "Joindre une architecture anonymisée, des captures des agents et un exemple d'alerte qualifiée."
   },
   {
@@ -24,7 +24,7 @@ const projects = [
       "SOC"
     ],
     "summary": "Organisation de la détection et du traitement des incidents.",
-    "context": "Stage M2 : participation aux projets SOC/SOAR.",
+    "context": "Projet de formation : participation aux projets SOC/SOAR.",
     "evidence": "Décrire les flux, rôles, règles de qualification et modalités d'escalade."
   },
   {
@@ -37,7 +37,7 @@ const projects = [
       "Cortex"
     ],
     "summary": "Structuration et enrichissement des investigations.",
-    "context": "Stage M1 : automatisation du traitement des incidents avec TheHive et Cortex.",
+    "context": "Projet de formation : automatisation du traitement des incidents avec TheHive et Cortex.",
     "evidence": "Documenter un cas de test sur données synthétiques et le résultat des analyseurs."
   },
   {
@@ -51,7 +51,7 @@ const projects = [
       "Phishing"
     ],
     "summary": "Automatisation de la qualification de messages suspects.",
-    "context": "Stage M1 : projet de traitement automatisé du phishing.",
+    "context": "Projet de formation : projet de traitement automatisé du phishing.",
     "evidence": "Présenter un exemple anonymisé et les étapes de validation humaine."
   },
   {
@@ -65,7 +65,7 @@ const projects = [
       "Linux"
     ],
     "summary": "Collecte et recherche de journaux techniques.",
-    "context": "Stage M1 : travaux autour de Wazuh, Kibana, Beats et Elastic.",
+    "context": "Projet de formation : travaux autour de Wazuh, Kibana, Beats et Elastic.",
     "evidence": "Ajouter un schéma de collecte, une requête de recherche et les sources couvertes."
   },
   {
@@ -104,21 +104,21 @@ const projects = [
       "Volatility"
     ],
     "summary": "Étudier un incident à partir d'artefacts de laboratoire.",
-    "context": "Le volet DFIR du M2 était partiel ; approfondissement prévu.",
+    "context": "Le volet DFIR du parcours était partiel ; approfondissement prévu.",
     "evidence": "Produire une chronologie d'exemple, un rapport et une chaîne de conservation."
   },
   {
     "id": 9,
     "category": "Cloud",
     "status": "parcours",
-    "title": "Réponse aux incidents AWS — mémoire M2",
+    "title": "Réponse aux incidents AWS — projet de recherche",
     "tags": [
       "AWS",
       "SOAR",
       "Cloud Security"
     ],
     "summary": "Conception et évaluation d'une architecture automatisée de gestion des incidents cloud.",
-    "context": "Mémoire de recherche M2 : architecture automatisée pour détecter les menaces et accélérer les réponses.",
+    "context": "Projet de recherche : architecture automatisée pour détecter les menaces et accélérer les réponses.",
     "evidence": "Publier un résumé, l'architecture et uniquement les résultats réellement mesurés et vérifiables."
   },
   {
@@ -132,7 +132,7 @@ const projects = [
       "Réseau"
     ],
     "summary": "Contribution aux mesures de sécurisation des infrastructures hybrides.",
-    "context": "Stage M2 : projet de sécurisation cloud hybride.",
+    "context": "Projet de formation : projet de sécurisation cloud hybride.",
     "evidence": "Préciser le périmètre, les mesures retenues et les preuves anonymisées."
   },
   {
@@ -160,7 +160,7 @@ const projects = [
       "Azure"
     ],
     "summary": "Gestion de comptes, licences et accès cloud.",
-    "context": "Expérience MT ELECTRO : migration de comptes et administration de licences.",
+    "context": "Expérience en environnement IT : migration de comptes et administration de licences.",
     "evidence": "Documenter un modèle d'administration et les scénarios d'accès sur données fictives."
   },
   {
@@ -187,7 +187,7 @@ const projects = [
       "AWS"
     ],
     "summary": "Prototyper une orchestration d'événements et de réponses non destructives.",
-    "context": "Approfondissement pratique du sujet de mémoire, à réaliser.",
+    "context": "Approfondissement pratique du sujet de recherche, à réaliser.",
     "evidence": "Tester des événements synthétiques, les erreurs, les logs et la validation manuelle."
   },
   {
@@ -228,7 +228,7 @@ const projects = [
       "GPO"
     ],
     "summary": "Identifier des écarts de configuration et contribuer au durcissement.",
-    "context": "Stage M2 : audit de sécurité Active Directory.",
+    "context": "Projet de formation : audit de sécurité Active Directory.",
     "evidence": "Décrire la méthode, les constats anonymisés et les recommandations priorisées."
   },
   {
@@ -267,7 +267,7 @@ const projects = [
       "Sensibilisation"
     ],
     "summary": "Étudier les risques humains et renforcer les bonnes pratiques.",
-    "context": "Stage M1 : simulation en environnement autorisé.",
+    "context": "Projet de formation : simulation en environnement autorisé.",
     "evidence": "Documenter le cadre d'autorisation, sans collecter de vrais identifiants."
   },
   {
@@ -280,7 +280,7 @@ const projects = [
       "OpenVAS"
     ],
     "summary": "Évaluer les écarts et prioriser les corrections sur une cible de test.",
-    "context": "Volet vulnérabilités du M2 partiel, à compléter en laboratoire.",
+    "context": "Volet vulnérabilités du parcours partiel, à compléter en laboratoire.",
     "evidence": "Présenter les constats validés, la criticité et les corrections."
   },
   {
@@ -333,7 +333,7 @@ const projects = [
       "HA"
     ],
     "summary": "Étudier la résilience d'une infrastructure virtualisée.",
-    "context": "Stage M1 : travaux haute disponibilité ESXi et PoC datacenter.",
+    "context": "Projet de formation : travaux haute disponibilité ESXi et PoC datacenter.",
     "evidence": "Décrire les dépendances, les tests de basculement et les limites."
   },
   {
@@ -361,7 +361,7 @@ const projects = [
       "iSCSI"
     ],
     "summary": "Intégrer un stockage partagé à une infrastructure virtualisée.",
-    "context": "Stage M1 : PoC datacenter avec FreeNAS/ZFS/iSCSI.",
+    "context": "Projet de formation : PoC datacenter avec FreeNAS/ZFS/iSCSI.",
     "evidence": "Ajouter le schéma de stockage et les vérifications de disponibilité."
   },
   {
@@ -375,7 +375,7 @@ const projects = [
       "Monitoring"
     ],
     "summary": "Visualiser les métriques et surveiller les ressources.",
-    "context": "Stage M1 : travaux de supervision Zabbix et Grafana.",
+    "context": "Projet de formation : travaux de supervision Zabbix et Grafana.",
     "evidence": "Joindre des tableaux de bord anonymisés et un exemple de seuil d'alerte."
   },
   {
@@ -389,7 +389,7 @@ const projects = [
       "Réseau"
     ],
     "summary": "Configurer la séparation logique des réseaux.",
-    "context": "Expérience MT ELECTRO : VLAN, routage, VTP et LACP.",
+    "context": "Expérience en environnement IT : VLAN, routage, VTP et LACP.",
     "evidence": "Présenter un plan d'adressage fictif et les tests de communication autorisée."
   },
   {
@@ -416,7 +416,7 @@ const projects = [
       "Inventaire"
     ],
     "summary": "Suivre les incidents et les équipements informatiques.",
-    "context": "Expériences de support et travaux de stage M1.",
+    "context": "Expériences de support et travaux de projet de formation.",
     "evidence": "Documenter un workflow de tickets fictifs et une procédure de prise en charge."
   },
   {
@@ -444,7 +444,7 @@ const projects = [
       "Gouvernance"
     ],
     "summary": "Formaliser les règles et objectifs de sécurité.",
-    "context": "Stages M1 et M2 : contribution à la PSSI.",
+    "context": "Projets de formation : contribution à la PSSI.",
     "evidence": "Présenter une version générique expurgée de toute information confidentielle."
   },
   {
@@ -457,7 +457,7 @@ const projects = [
       "Cybersécurité"
     ],
     "summary": "Identifier les axes d'amélioration de la sécurité.",
-    "context": "Stage M2 : évaluation de maturité cybersécurité.",
+    "context": "Projet de formation : évaluation de maturité cybersécurité.",
     "evidence": "Documenter une grille d'évaluation illustrative et un plan d'amélioration."
   },
   {
@@ -470,7 +470,7 @@ const projects = [
       "SSI"
     ],
     "summary": "Identifier les risques et contribuer à leur priorisation.",
-    "context": "Stage M2 : cartographie des risques.",
+    "context": "Projet de formation : cartographie des risques.",
     "evidence": "Publier un registre fictif et la méthode de cotation réellement utilisée."
   },
   {
@@ -484,7 +484,7 @@ const projects = [
       "ISO 27001"
     ],
     "summary": "Étudier les obligations et écarts applicables à un scénario fictif.",
-    "context": "Volet conformité M2 partiel ; approfondissement prévu.",
+    "context": "Volet conformité partiel ; approfondissement prévu.",
     "evidence": "Définir le périmètre et une matrice des écarts, sans revendiquer de certification."
   },
   {
@@ -498,7 +498,7 @@ const projects = [
       "Continuité"
     ],
     "summary": "Contribuer à la résilience des activités et à la reprise.",
-    "context": "Stage M2 : travaux PRA/PCA.",
+    "context": "Projet de formation : travaux PRA/PCA.",
     "evidence": "Joindre un exercice fictif documentant RTO/RPO et les dépendances."
   },
   {
@@ -512,7 +512,7 @@ const projects = [
       "Pilotage"
     ],
     "summary": "Suivre des indicateurs de sécurité utilisables en gouvernance.",
-    "context": "Stage M2 : tableaux de bord RSSI.",
+    "context": "Projet de formation : tableaux de bord RSSI.",
     "evidence": "Créer un exemple avec données synthétiques, définitions et sources des KPI."
   },
   {
@@ -525,7 +525,7 @@ const projects = [
       "SSI"
     ],
     "summary": "Structurer les rôles et les circuits de décision.",
-    "context": "Stage M2 : participation aux démarches de gestion de crise.",
+    "context": "Projet de formation : participation aux démarches de gestion de crise.",
     "evidence": "Publier une trame d'exercice, des décisions fictives et un retour d'expérience."
   },
   {
@@ -538,7 +538,7 @@ const projects = [
       "Prévention"
     ],
     "summary": "Adapter les messages de prévention aux utilisateurs.",
-    "context": "Stage M2 : travaux de sensibilisation.",
+    "context": "Projet de formation : travaux de sensibilisation.",
     "evidence": "Joindre des supports génériques, un questionnaire et une méthode d'évaluation."
   }
 ];
