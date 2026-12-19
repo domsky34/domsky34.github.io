@@ -260,7 +260,8 @@ const projects = [
     ],
     "summary": "Cartographier les relations de privilèges sur un domaine de test.",
     "context": "Laboratoire isolé prévu ; outil à confirmer en pratique.",
-    "evidence": "Joindre une carte d'exemple et des mesures défensives de réduction des privilèges."
+    "evidence": "Graphe conceptuel de privilèges, analyse des droits et plan de réduction ; tests à réaliser.",
+    "caseStudy": "projects/ad-cartographie-privileges.html"
   },
   {
     "id": 19,
@@ -273,7 +274,8 @@ const projects = [
     ],
     "summary": "Tester des politiques de durcissement sur un domaine laboratoire.",
     "context": "Projet d'approfondissement des travaux AD.",
-    "evidence": "Comparer les réglages, tester la compatibilité puis documenter la restauration."
+    "evidence": "Plan de durcissement GPO, matrice de compatibilité et restauration ; validation future.",
+    "caseStudy": "projects/ad-durcissement-gpo.html"
   },
   {
     "id": 20,
@@ -315,7 +317,8 @@ const projects = [
     ],
     "summary": "Réviser les risques courants d'une application volontairement vulnérable.",
     "context": "Laboratoire légal et isolé à réaliser.",
-    "evidence": "Produire un rapport orienté correction et des tests de non-régression."
+    "evidence": "Méthode OWASP, grille des contrôles et plan de non-régression ; laboratoire non exécuté.",
+    "caseStudy": "projects/audit-web-owasp.html"
   },
   {
     "id": 23,
@@ -328,7 +331,8 @@ const projects = [
     ],
     "summary": "Développer une méthodologie d'audit autorisé et de restitution.",
     "context": "Projet prévu sur machines de formation uniquement.",
-    "evidence": "Documenter le périmètre, les observations et les recommandations."
+    "evidence": "Cadre d’audit autorisé, méthodologie de restitution et retest ; exercices à réaliser.",
+    "caseStudy": "projects/audit-laboratoire-autorise.html"
   },
   {
     "id": 24,
@@ -370,7 +374,8 @@ const projects = [
     ],
     "summary": "Construire un cluster de test avec sauvegarde et restauration.",
     "context": "Compétence étudiée ; laboratoire à réaliser.",
-    "evidence": "Présenter la topologie, les tests de restauration et les contraintes."
+    "evidence": "Architecture de maquette, quorum, sauvegarde et restauration ; aucune HA physique revendiquée.",
+    "caseStudy": "projects/infra-cluster-proxmox.html"
   },
   {
     "id": 27,
@@ -429,7 +434,8 @@ const projects = [
     ],
     "summary": "Déployer un accès distant de laboratoire avec clés dédiées.",
     "context": "Projet à réaliser en environnement de test.",
-    "evidence": "Présenter la configuration anonymisée et les tests de connectivité et révocation."
+    "evidence": "Architecture VPN, contrôles de filtrage et révocation ; déploiement à réaliser.",
+    "caseStudy": "projects/infra-vpn-wireguard.html"
   },
   {
     "id": 31,
