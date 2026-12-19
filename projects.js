@@ -449,7 +449,8 @@ const projects = [
     ],
     "summary": "Formaliser les règles et objectifs de sécurité.",
     "context": "Projets de formation : contribution à la PSSI.",
-    "evidence": "Présenter une version générique expurgée de toute information confidentielle."
+    "evidence": "Politique fictive, responsabilités, preuves attendues et démarche d’adoption.",
+    "caseStudy": "projects/grc-pssi.html"
   },
   {
     "id": 34,
@@ -475,7 +476,8 @@ const projects = [
     ],
     "summary": "Identifier les risques et contribuer à leur priorisation.",
     "context": "Projet de formation : cartographie des risques.",
-    "evidence": "Publier un registre fictif et la méthode de cotation réellement utilisée."
+    "evidence": "Démarche EBIOS RM, registre entièrement fictif et exemple de risque résiduel.",
+    "caseStudy": "projects/grc-cartographie-risques.html"
   },
   {
     "id": 36,
@@ -517,7 +519,8 @@ const projects = [
     ],
     "summary": "Suivre des indicateurs de sécurité utilisables en gouvernance.",
     "context": "Projet de formation : tableaux de bord RSSI.",
-    "evidence": "Créer un exemple avec données synthétiques, définitions et sources des KPI."
+    "evidence": "Tableau de bord synthétique, formules, sources et décisions de pilotage.",
+    "caseStudy": "projects/grc-tableau-bord-rssi.html"
   },
   {
     "id": 39,
