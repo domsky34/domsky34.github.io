@@ -26,7 +26,8 @@ const projects = [
     ],
     "summary": "Organisation de la détection et du traitement des incidents.",
     "context": "Projet de formation : participation aux projets SOC/SOAR.",
-    "evidence": "Décrire les flux, rôles, règles de qualification et modalités d'escalade."
+    "evidence": "Architecture de référence, responsabilités, routage et critères d’escalade ; validation à compléter.",
+    "caseStudy": "projects/soc-soar-architecture.html"
   },
   {
     "id": 3,
@@ -54,7 +55,8 @@ const projects = [
     ],
     "summary": "Automatisation de la qualification de messages suspects.",
     "context": "Projet de formation : projet de traitement automatisé du phishing.",
-    "evidence": "Présenter un exemple anonymisé et les étapes de validation humaine."
+    "evidence": "Processus de qualification défensif, dossier fictif et contrôles de confidentialité.",
+    "caseStudy": "projects/soc-phishing-triage.html"
   },
   {
     "id": 5,
@@ -82,7 +84,8 @@ const projects = [
     ],
     "summary": "Écrire et valider des règles de détection reproductibles.",
     "context": "Laboratoire à construire avec des événements synthétiques.",
-    "evidence": "Documenter le jeu de tests, la couverture et les faux positifs."
+    "evidence": "Processus de conception de règles, tests négatifs et critères de qualité ; exécution à réaliser.",
+    "caseStudy": "projects/soc-detection-sigma-wazuh.html"
   },
   {
     "id": 7,
@@ -95,7 +98,8 @@ const projects = [
     ],
     "summary": "Cartographier la couverture de détection sur scénarios autorisés.",
     "context": "Laboratoire prévu, uniquement dans un environnement isolé et contrôlé.",
-    "evidence": "Publier une matrice de couverture et les limites observées."
+    "evidence": "Matrice indicative ATT&CK, états de validation et plan de mesure sans couverture revendiquée.",
+    "caseStudy": "projects/soc-mitre-attack-coverage.html"
   },
   {
     "id": 8,
@@ -277,12 +281,14 @@ const projects = [
     "status": "parcours",
     "title": "Sensibilisation par simulation de phishing",
     "tags": [
-      "SEToolkit",
-      "Sensibilisation"
+      "Sensibilisation",
+      "Phishing",
+      "Prévention"
     ],
     "summary": "Étudier les risques humains et renforcer les bonnes pratiques.",
     "context": "Projet de formation : simulation en environnement autorisé.",
-    "evidence": "Documenter le cadre d'autorisation, sans collecter de vrais identifiants."
+    "evidence": "Exercice de sensibilisation sur table, indicateurs agrégés et garde-fous de confidentialité.",
+    "caseStudy": "projects/grc-simulation-phishing.html"
   },
   {
     "id": 21,
@@ -335,7 +341,8 @@ const projects = [
     ],
     "summary": "Identifier les flux et interpréter des anomalies dans des traces synthétiques.",
     "context": "Laboratoire à construire.",
-    "evidence": "Publier une capture de test sans données privées et un rapport d'analyse."
+    "evidence": "Méthode d’analyse réseau, filtres d’affichage et protocole de restitution ; capture à réaliser.",
+    "caseStudy": "projects/audit-wireshark-trafic.html"
   },
   {
     "id": 25,
