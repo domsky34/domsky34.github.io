@@ -11,7 +11,8 @@ const projects = [
     ],
     "summary": "Centralisation et analyse des événements de sécurité.",
     "context": "Projet de formation : déploiement d'une solution SIEM et exploitation des journaux.",
-    "evidence": "Joindre une architecture anonymisée, des captures des agents et un exemple d'alerte qualifiée."
+    "evidence": "Étude de cas, architecture pédagogique, exemple synthétique et plan de validation. Les preuves du déploiement original restent privées.",
+    "caseStudy": "projects/soc-wazuh-elastic.html"
   },
   {
     "id": 2,
@@ -38,7 +39,8 @@ const projects = [
     ],
     "summary": "Structuration et enrichissement des investigations.",
     "context": "Projet de formation : automatisation du traitement des incidents avec TheHive et Cortex.",
-    "evidence": "Documenter un cas de test sur données synthétiques et le résultat des analyseurs."
+    "evidence": "Étude de cas, playbook de qualification, scénario fictif et protocole de validation. Les documents originaux restent privés.",
+    "caseStudy": "projects/soar-thehive-cortex.html"
   },
   {
     "id": 4,
