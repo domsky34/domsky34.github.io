@@ -1,0 +1,544 @@
+const projects = [
+  {
+    "id": 1,
+    "category": "SOC",
+    "status": "parcours",
+    "title": "SIEM Wazuh et Elastic Stack",
+    "tags": [
+      "Wazuh",
+      "Elastic Stack",
+      "SIEM"
+    ],
+    "summary": "Centralisation et analyse des événements de sécurité.",
+    "context": "Stage M1 : déploiement d'une solution SIEM et exploitation des journaux.",
+    "evidence": "Joindre une architecture anonymisée, des captures des agents et un exemple d'alerte qualifiée."
+  },
+  {
+    "id": 2,
+    "category": "SOC",
+    "status": "parcours",
+    "title": "Architecture SOC/SOAR",
+    "tags": [
+      "Wazuh",
+      "SOAR",
+      "SOC"
+    ],
+    "summary": "Organisation de la détection et du traitement des incidents.",
+    "context": "Stage M2 : participation aux projets SOC/SOAR.",
+    "evidence": "Décrire les flux, rôles, règles de qualification et modalités d'escalade."
+  },
+  {
+    "id": 3,
+    "category": "SOC",
+    "status": "parcours",
+    "title": "Gestion d'incidents avec TheHive et Cortex",
+    "tags": [
+      "TheHive",
+      "Cortex"
+    ],
+    "summary": "Structuration et enrichissement des investigations.",
+    "context": "Stage M1 : automatisation du traitement des incidents avec TheHive et Cortex.",
+    "evidence": "Documenter un cas de test sur données synthétiques et le résultat des analyseurs."
+  },
+  {
+    "id": 4,
+    "category": "SOC",
+    "status": "parcours",
+    "title": "Traitement du phishing",
+    "tags": [
+      "TheHive",
+      "Cortex",
+      "Phishing"
+    ],
+    "summary": "Automatisation de la qualification de messages suspects.",
+    "context": "Stage M1 : projet de traitement automatisé du phishing.",
+    "evidence": "Présenter un exemple anonymisé et les étapes de validation humaine."
+  },
+  {
+    "id": 5,
+    "category": "SOC",
+    "status": "parcours",
+    "title": "Centralisation des journaux ELK",
+    "tags": [
+      "ELK",
+      "Beats",
+      "Linux"
+    ],
+    "summary": "Collecte et recherche de journaux techniques.",
+    "context": "Stage M1 : travaux autour de Wazuh, Kibana, Beats et Elastic.",
+    "evidence": "Ajouter un schéma de collecte, une requête de recherche et les sources couvertes."
+  },
+  {
+    "id": 6,
+    "category": "SOC",
+    "status": "plan",
+    "title": "Règles de détection",
+    "tags": [
+      "Sigma",
+      "Wazuh"
+    ],
+    "summary": "Écrire et valider des règles de détection reproductibles.",
+    "context": "Laboratoire à construire avec des événements synthétiques.",
+    "evidence": "Documenter le jeu de tests, la couverture et les faux positifs."
+  },
+  {
+    "id": 7,
+    "category": "SOC",
+    "status": "plan",
+    "title": "Couverture MITRE ATT&CK",
+    "tags": [
+      "MITRE ATT&CK",
+      "SIEM"
+    ],
+    "summary": "Cartographier la couverture de détection sur scénarios autorisés.",
+    "context": "Laboratoire prévu, uniquement dans un environnement isolé et contrôlé.",
+    "evidence": "Publier une matrice de couverture et les limites observées."
+  },
+  {
+    "id": 8,
+    "category": "SOC",
+    "status": "plan",
+    "title": "Investigation numérique DFIR",
+    "tags": [
+      "DFIR",
+      "Volatility"
+    ],
+    "summary": "Étudier un incident à partir d'artefacts de laboratoire.",
+    "context": "Le volet DFIR du M2 était partiel ; approfondissement prévu.",
+    "evidence": "Produire une chronologie d'exemple, un rapport et une chaîne de conservation."
+  },
+  {
+    "id": 9,
+    "category": "Cloud",
+    "status": "parcours",
+    "title": "Réponse aux incidents AWS — mémoire M2",
+    "tags": [
+      "AWS",
+      "SOAR",
+      "Cloud Security"
+    ],
+    "summary": "Conception et évaluation d'une architecture automatisée de gestion des incidents cloud.",
+    "context": "Mémoire de recherche M2 : architecture automatisée pour détecter les menaces et accélérer les réponses.",
+    "evidence": "Publier un résumé, l'architecture et uniquement les résultats réellement mesurés et vérifiables."
+  },
+  {
+    "id": 10,
+    "category": "Cloud",
+    "status": "parcours",
+    "title": "Sécurité d'un cloud hybride",
+    "tags": [
+      "Cloud",
+      "Identité",
+      "Réseau"
+    ],
+    "summary": "Contribution aux mesures de sécurisation des infrastructures hybrides.",
+    "context": "Stage M2 : projet de sécurisation cloud hybride.",
+    "evidence": "Préciser le périmètre, les mesures retenues et les preuves anonymisées."
+  },
+  {
+    "id": 11,
+    "category": "Cloud",
+    "status": "plan",
+    "title": "Infrastructure AWS sécurisée",
+    "tags": [
+      "Terraform",
+      "AWS",
+      "IAM"
+    ],
+    "summary": "Déployer une infrastructure reproductible de test avec permissions minimales.",
+    "context": "Laboratoire prévu sur un compte AWS dédié au test.",
+    "evidence": "Conserver le code IaC, les tests de configuration et les instructions de suppression des ressources."
+  },
+  {
+    "id": 12,
+    "category": "Cloud",
+    "status": "parcours",
+    "title": "Identités Microsoft Entra ID",
+    "tags": [
+      "Entra ID",
+      "IAM",
+      "Azure"
+    ],
+    "summary": "Gestion de comptes, licences et accès cloud.",
+    "context": "Expérience MT ELECTRO : migration de comptes et administration de licences.",
+    "evidence": "Documenter un modèle d'administration et les scénarios d'accès sur données fictives."
+  },
+  {
+    "id": 13,
+    "category": "Cloud",
+    "status": "plan",
+    "title": "Détection cloud avec GuardDuty",
+    "tags": [
+      "GuardDuty",
+      "AWS"
+    ],
+    "summary": "Évaluer le traitement d'alertes cloud dans un laboratoire AWS.",
+    "context": "Projet prévu, sans revendiquer de déploiement réalisé.",
+    "evidence": "Joindre des événements de test, une classification et les coûts observés."
+  },
+  {
+    "id": 14,
+    "category": "Cloud",
+    "status": "plan",
+    "title": "Automatisation Lambda et EventBridge",
+    "tags": [
+      "Lambda",
+      "EventBridge",
+      "AWS"
+    ],
+    "summary": "Prototyper une orchestration d'événements et de réponses non destructives.",
+    "context": "Approfondissement pratique du sujet de mémoire, à réaliser.",
+    "evidence": "Tester des événements synthétiques, les erreurs, les logs et la validation manuelle."
+  },
+  {
+    "id": 15,
+    "category": "Cloud",
+    "status": "plan",
+    "title": "Pipeline CI/CD sécurisé",
+    "tags": [
+      "GitHub Actions",
+      "CodeQL",
+      "CI/CD"
+    ],
+    "summary": "Intégrer des contrôles de sécurité au cycle de développement.",
+    "context": "Projet à réaliser dans un dépôt de laboratoire.",
+    "evidence": "Publier le workflow, les contrôles et les sorties de tests."
+  },
+  {
+    "id": 16,
+    "category": "Cloud",
+    "status": "plan",
+    "title": "Sécurité des conteneurs",
+    "tags": [
+      "Docker",
+      "Trivy"
+    ],
+    "summary": "Analyser les images et réduire les vulnérabilités de dépendances.",
+    "context": "Laboratoire à réaliser sur images de démonstration.",
+    "evidence": "Comparer les constats avant/après correction, sans exposer de secrets."
+  },
+  {
+    "id": 17,
+    "category": "Audit",
+    "status": "parcours",
+    "title": "Audit Active Directory",
+    "tags": [
+      "Active Directory",
+      "Audit",
+      "GPO"
+    ],
+    "summary": "Identifier des écarts de configuration et contribuer au durcissement.",
+    "context": "Stage M2 : audit de sécurité Active Directory.",
+    "evidence": "Décrire la méthode, les constats anonymisés et les recommandations priorisées."
+  },
+  {
+    "id": 18,
+    "category": "Audit",
+    "status": "plan",
+    "title": "Cartographie des relations AD",
+    "tags": [
+      "BloodHound",
+      "Active Directory"
+    ],
+    "summary": "Cartographier les relations de privilèges sur un domaine de test.",
+    "context": "Laboratoire isolé prévu ; outil à confirmer en pratique.",
+    "evidence": "Joindre une carte d'exemple et des mesures défensives de réduction des privilèges."
+  },
+  {
+    "id": 19,
+    "category": "Audit",
+    "status": "plan",
+    "title": "Durcissement Active Directory",
+    "tags": [
+      "GPO",
+      "Windows Server"
+    ],
+    "summary": "Tester des politiques de durcissement sur un domaine laboratoire.",
+    "context": "Projet d'approfondissement des travaux AD.",
+    "evidence": "Comparer les réglages, tester la compatibilité puis documenter la restauration."
+  },
+  {
+    "id": 20,
+    "category": "Audit",
+    "status": "parcours",
+    "title": "Sensibilisation par simulation de phishing",
+    "tags": [
+      "SEToolkit",
+      "Sensibilisation"
+    ],
+    "summary": "Étudier les risques humains et renforcer les bonnes pratiques.",
+    "context": "Stage M1 : simulation en environnement autorisé.",
+    "evidence": "Documenter le cadre d'autorisation, sans collecter de vrais identifiants."
+  },
+  {
+    "id": 21,
+    "category": "Audit",
+    "status": "plan",
+    "title": "Audit de vulnérabilités",
+    "tags": [
+      "Nessus",
+      "OpenVAS"
+    ],
+    "summary": "Évaluer les écarts et prioriser les corrections sur une cible de test.",
+    "context": "Volet vulnérabilités du M2 partiel, à compléter en laboratoire.",
+    "evidence": "Présenter les constats validés, la criticité et les corrections."
+  },
+  {
+    "id": 22,
+    "category": "Audit",
+    "status": "plan",
+    "title": "Audit web en laboratoire",
+    "tags": [
+      "OWASP",
+      "Burp Suite"
+    ],
+    "summary": "Réviser les risques courants d'une application volontairement vulnérable.",
+    "context": "Laboratoire légal et isolé à réaliser.",
+    "evidence": "Produire un rapport orienté correction et des tests de non-régression."
+  },
+  {
+    "id": 23,
+    "category": "Audit",
+    "status": "plan",
+    "title": "Laboratoire de sécurité offensive",
+    "tags": [
+      "Kali Linux",
+      "Laboratoire"
+    ],
+    "summary": "Développer une méthodologie d'audit autorisé et de restitution.",
+    "context": "Projet prévu sur machines de formation uniquement.",
+    "evidence": "Documenter le périmètre, les observations et les recommandations."
+  },
+  {
+    "id": 24,
+    "category": "Audit",
+    "status": "plan",
+    "title": "Analyse de trafic réseau",
+    "tags": [
+      "Wireshark",
+      "TCP/IP"
+    ],
+    "summary": "Identifier les flux et interpréter des anomalies dans des traces synthétiques.",
+    "context": "Laboratoire à construire.",
+    "evidence": "Publier une capture de test sans données privées et un rapport d'analyse."
+  },
+  {
+    "id": 25,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Haute disponibilité VMware ESXi",
+    "tags": [
+      "ESXi",
+      "vSphere",
+      "HA"
+    ],
+    "summary": "Étudier la résilience d'une infrastructure virtualisée.",
+    "context": "Stage M1 : travaux haute disponibilité ESXi et PoC datacenter.",
+    "evidence": "Décrire les dépendances, les tests de basculement et les limites."
+  },
+  {
+    "id": 26,
+    "category": "Infra",
+    "status": "plan",
+    "title": "Cluster Proxmox",
+    "tags": [
+      "Proxmox",
+      "Virtualisation"
+    ],
+    "summary": "Construire un cluster de test avec sauvegarde et restauration.",
+    "context": "Compétence étudiée ; laboratoire à réaliser.",
+    "evidence": "Présenter la topologie, les tests de restauration et les contraintes."
+  },
+  {
+    "id": 27,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Stockage ZFS et iSCSI",
+    "tags": [
+      "TrueNAS",
+      "FreeNAS",
+      "ZFS",
+      "iSCSI"
+    ],
+    "summary": "Intégrer un stockage partagé à une infrastructure virtualisée.",
+    "context": "Stage M1 : PoC datacenter avec FreeNAS/ZFS/iSCSI.",
+    "evidence": "Ajouter le schéma de stockage et les vérifications de disponibilité."
+  },
+  {
+    "id": 28,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Supervision Zabbix et Grafana",
+    "tags": [
+      "Zabbix",
+      "Grafana",
+      "Monitoring"
+    ],
+    "summary": "Visualiser les métriques et surveiller les ressources.",
+    "context": "Stage M1 : travaux de supervision Zabbix et Grafana.",
+    "evidence": "Joindre des tableaux de bord anonymisés et un exemple de seuil d'alerte."
+  },
+  {
+    "id": 29,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Segmentation et filtrage réseau",
+    "tags": [
+      "Cisco",
+      "VLAN",
+      "Réseau"
+    ],
+    "summary": "Configurer la séparation logique des réseaux.",
+    "context": "Expérience MT ELECTRO : VLAN, routage, VTP et LACP.",
+    "evidence": "Présenter un plan d'adressage fictif et les tests de communication autorisée."
+  },
+  {
+    "id": 30,
+    "category": "Infra",
+    "status": "plan",
+    "title": "VPN sécurisé avec WireGuard",
+    "tags": [
+      "WireGuard",
+      "VPN"
+    ],
+    "summary": "Déployer un accès distant de laboratoire avec clés dédiées.",
+    "context": "Projet à réaliser en environnement de test.",
+    "evidence": "Présenter la configuration anonymisée et les tests de connectivité et révocation."
+  },
+  {
+    "id": 31,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Gestion de parc GLPI",
+    "tags": [
+      "GLPI",
+      "ITSM",
+      "Inventaire"
+    ],
+    "summary": "Suivre les incidents et les équipements informatiques.",
+    "context": "Expériences de support et travaux de stage M1.",
+    "evidence": "Documenter un workflow de tickets fictifs et une procédure de prise en charge."
+  },
+  {
+    "id": 32,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Administration Windows et Linux",
+    "tags": [
+      "AD",
+      "DNS",
+      "DHCP",
+      "Linux"
+    ],
+    "summary": "Maintenir les services d'identité et d'infrastructure.",
+    "context": "Expériences techniques : AD, GPO, DHCP et support des systèmes.",
+    "evidence": "Ajouter des procédures d'exploitation et un plan de test de services."
+  },
+  {
+    "id": 33,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "Politique de sécurité du SI",
+    "tags": [
+      "PSSI",
+      "Gouvernance"
+    ],
+    "summary": "Formaliser les règles et objectifs de sécurité.",
+    "context": "Stages M1 et M2 : contribution à la PSSI.",
+    "evidence": "Présenter une version générique expurgée de toute information confidentielle."
+  },
+  {
+    "id": 34,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "Évaluation de maturité SSI",
+    "tags": [
+      "Maturité",
+      "Cybersécurité"
+    ],
+    "summary": "Identifier les axes d'amélioration de la sécurité.",
+    "context": "Stage M2 : évaluation de maturité cybersécurité.",
+    "evidence": "Documenter une grille d'évaluation illustrative et un plan d'amélioration."
+  },
+  {
+    "id": 35,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "Cartographie des risques",
+    "tags": [
+      "Risques",
+      "SSI"
+    ],
+    "summary": "Identifier les risques et contribuer à leur priorisation.",
+    "context": "Stage M2 : cartographie des risques.",
+    "evidence": "Publier un registre fictif et la méthode de cotation réellement utilisée."
+  },
+  {
+    "id": 36,
+    "category": "GRC",
+    "status": "plan",
+    "title": "Analyse de conformité",
+    "tags": [
+      "RGPD",
+      "NIS2",
+      "ISO 27001"
+    ],
+    "summary": "Étudier les obligations et écarts applicables à un scénario fictif.",
+    "context": "Volet conformité M2 partiel ; approfondissement prévu.",
+    "evidence": "Définir le périmètre et une matrice des écarts, sans revendiquer de certification."
+  },
+  {
+    "id": 37,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "PRA et PCA",
+    "tags": [
+      "PRA",
+      "PCA",
+      "Continuité"
+    ],
+    "summary": "Contribuer à la résilience des activités et à la reprise.",
+    "context": "Stage M2 : travaux PRA/PCA.",
+    "evidence": "Joindre un exercice fictif documentant RTO/RPO et les dépendances."
+  },
+  {
+    "id": 38,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "Tableau de bord RSSI",
+    "tags": [
+      "KPI",
+      "KRI",
+      "Pilotage"
+    ],
+    "summary": "Suivre des indicateurs de sécurité utilisables en gouvernance.",
+    "context": "Stage M2 : tableaux de bord RSSI.",
+    "evidence": "Créer un exemple avec données synthétiques, définitions et sources des KPI."
+  },
+  {
+    "id": 39,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "Gestion de crise cyber",
+    "tags": [
+      "Gestion de crise",
+      "SSI"
+    ],
+    "summary": "Structurer les rôles et les circuits de décision.",
+    "context": "Stage M2 : participation aux démarches de gestion de crise.",
+    "evidence": "Publier une trame d'exercice, des décisions fictives et un retour d'expérience."
+  },
+  {
+    "id": 40,
+    "category": "GRC",
+    "status": "parcours",
+    "title": "Sensibilisation cybersécurité",
+    "tags": [
+      "Sensibilisation",
+      "Prévention"
+    ],
+    "summary": "Adapter les messages de prévention aux utilisateurs.",
+    "context": "Stage M2 : travaux de sensibilisation.",
+    "evidence": "Joindre des supports génériques, un questionnaire et une méthode d'évaluation."
+  }
+];
