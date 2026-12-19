@@ -1,0 +1,39 @@
+name: DOMSKY CTI public feeds
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cti.yml'
+      - 'scripts/update_cti.py'
+permissions:
+  contents: write
+concurrency:
+  group: domsky-cti-refresh
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: Fetch and validate public sources
+        id: collect
+        continue-on-error: true
+        run: python3 scripts/update_cti.py
+      - name: Save successful snapshots
+        run: |
+          if [ -d data/cti ]; then git add data/cti/*.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public CTI snapshots"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Report partial source failure
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
