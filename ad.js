@@ -1,0 +1,57 @@
+"use strict";
+const initialAccounts=[
+{id:"DEMO-ADMIN",kind:"Administrateur dédié",enabled:true,days:2,approved:true,rotation:true,groups:["Domain Admins"]},
+{id:"DEMO-SUPPORT",kind:"Technicien support",enabled:true,days:5,approved:false,rotation:true,groups:["Support-L2"]},
+{id:"DEMO-SVC",kind:"Compte de service",enabled:true,days:1,approved:false,rotation:false,groups:["Service-Operators"]},
+{id:"DEMO-USER",kind:"Utilisateur standard",enabled:true,days:4,approved:false,rotation:true,groups:["Domain Users"]},
+{id:"DEMO-LEGACY",kind:"Ancien compte",enabled:true,days:142,approved:false,rotation:true,groups:["Domain Users"]},
+{id:"DEMO-ARCHIVE",kind:"Compte archivé",enabled:false,days:200,approved:false,rotation:true,groups:["Domain Users"]}
+];
+const groups={"Domain Admins":[],"Enterprise Admins":[],"Domain Users":[],"Support-L2":["Domain Admins"],"Service-Operators":["Enterprise Admins"]};
+const privileged=new Set(["Domain Admins","Enterprise Admins"]);
+const controls=[
+{id:"laps",title:"Windows LAPS configuré et testé",initial:false,why:"Gérer et renouveler les mots de passe administrateurs locaux et restreindre leur lecture."},
+{id:"smb",title:"Signature SMB selon la politique applicable",initial:false,why:"Vérifier la compatibilité puis imposer la signature selon le périmètre et les exigences."},
+{id:"audit",title:"Audit des changements de groupes privilégiés",initial:true,why:"Configurer l'audit, centraliser les événements et vérifier les alertes sur des changements autorisés."},
+{id:"local",title:"Administrateurs locaux limités",initial:false,why:"Inventorier les membres, supprimer les droits non justifiés et vérifier les exceptions."},
+{id:"lockout",title:"Politique de verrouillage revue et testée",initial:true,why:"Adapter les seuils au contexte et mesurer la résistance aux abus et aux verrouillages indésirables."},
+{id:"backup",title:"Sauvegarde AD et restauration documentées",initial:true,why:"Tester la restauration dans un environnement isolé et documenter les dépendances."}
+];
+const events=[
+["08:05:12Z",4625,"DEMO-USER / DC-DEMO","Échec de connexion fictif"],
+["08:05:26Z",4625,"DEMO-USER / DC-DEMO","Nouvel échec de connexion"],
+["08:06:10Z",4740,"DEMO-USER / DC-DEMO","Compte verrouillé"],
+["08:20:00Z",4624,"DEMO-SUPPORT / WIN-DEMO","Connexion réussie"],
+["08:22:13Z",4728,"DEMO-SUPPORT / DC-DEMO","Ajout fictif à un groupe global privilégié ; aucun ticket correspondant dans le scénario"],
+["08:28:00Z",4624,"DEMO-ADMIN / DC-DEMO","Connexion d'un administrateur dédié"],
+["08:35:12Z",4728,"DEMO-ADMIN / DC-DEMO","Ajout de test approuvé et documenté"]
+];
+const checklist=["Isoler le réseau virtuel et vérifier l'accès console","Valider DNS, domaine et jonction du poste Windows","Vérifier la stratégie d'audit et la création contrôlée d'événements","Installer et valider la collecte Wazuh sur les VM","Tester une règle de détection et qualifier une alerte synthétique","Documenter les résultats, limites et restauration"];
+function cloneAccounts(){return initialAccounts.map(a=>({...a,groups:[...a.groups]}))}
+function pathsFor(account){if(!account.enabled)return [];const out=[];function visit(g,path,seen){if(seen.has(g))return;let next=[...path,g];if(privileged.has(g))out.push(next);const s=new Set(seen);s.add(g);for(const parent of groups[g]||[])visit(parent,next,s)}for(const g of account.groups)visit(g,[account.id],new Set());return out}
+function findings(accounts){return accounts.flatMap(a=>{let rows=[];if(a.enabled&&pathsFor(a).length&&!a.approved)rows.push({id:a.id,kind:"Privilège non approuvé",severity:"Haute",reason:"Appartenance privilégiée directe ou imbriquée sans justification déclarée."});if(a.enabled&&a.days>90)rows.push({id:a.id,kind:"Compte actif inactif depuis plus de 90 jours",severity:"Moyenne",reason:"Confirmer le propriétaire et les dépendances avant toute désactivation."});if(a.enabled&&a.kind==="Compte de service"&&!a.rotation)rows.push({id:a.id,kind:"Gestion de secret non validée",severity:"Moyenne",reason:"Vérifier l'éligibilité à un compte géré ou une rotation maîtrisée."});return rows})}
+function eligibleGroups(account){return account.approved?[]:account.groups.filter(g=>pathsFor({...account,groups:[g]}).length>0)}
+const $=id=>document.getElementById(id),put=(id,v)=>{$(id).textContent=v},node=(tag,t)=>{const a=document.createElement(tag);if(t!==undefined)a.textContent=t;return a};
+let accounts=cloneAccounts(),selected=accounts[0].id,gpo=Object.fromEntries(controls.map(c=>[c.id,c.initial])),checks=checklist.map(()=>false),changes=[],decision=null;
+function current(){return accounts.find(a=>a.id===selected)}
+function stat(){const f=findings(accounts),p=accounts.filter(a=>pathsFor(a).length).length,g=controls.filter(c=>gpo[c.id]).length;return {privileged:p,identityFindings:f.length,gpoPassed:g,gpoTotal:controls.length,totalFindings:f.length+controls.length-g}}
+function renderStats(){let s=stat();put("priv-count",s.privileged);put("identity-fail",s.identityFindings);put("gpo-pass",s.gpoPassed+"/"+s.gpoTotal);put("total-fail",s.totalFindings)}
+function renderList(){const f=$("account-filter").value,q=$("search").value.toLowerCase().trim();let rows=accounts.filter(a=>[a.id,a.kind].join(" ").toLowerCase().includes(q)&&(f==="all"||(f==="privileged"&&pathsFor(a).length)||(f==="disabled"&&!a.enabled)||(f==="stale"&&a.enabled&&a.days>90)));$("account-list").replaceChildren(...rows.map(a=>{let b=node("button");b.type="button";b.setAttribute("aria-current",String(a.id===selected));let left=node("span");left.append(node("strong",a.id),node("small",a.kind));b.append(left,node("small",!a.enabled?"Désactivé":pathsFor(a).length?"Privilégié":"Actif"));b.addEventListener("click",()=>{selected=a.id;renderList();renderAccount()});return b}));if(!rows.length)$("account-list").append(node("p","Aucun compte correspondant."))}
+function change(a,action,fn){fn();changes.push({account:a.id,action});renderAll()}
+function actionButton(label,fn){const b=node("button",label);b.type="button";b.addEventListener("click",fn);return b}
+function renderAccount(){const a=current();put("account-name",a.id);put("account-meta",a.kind+" · "+(a.enabled?"Actif":"Désactivé")+" · dernière activité fictive : "+a.days+" j · privilège approuvé : "+(a.approved?"oui":"non"));put("direct-groups",a.groups.join(", ")||"Aucune");let p=pathsFor(a);$("paths").replaceChildren(...p.map(path=>{let div=node("div");div.className="ad-path";path.forEach((v,i)=>{if(i)div.append(node("span","→"));let n=node("strong",v);if(i===path.length-1)n.className="target";div.append(n)});return div}));if(!p.length)$("paths").append(node("p",a.enabled?"Aucun chemin privilégié dans le modèle.":"Compte désactivé : aucun chemin actif dans le modèle."));let buttons=eligibleGroups(a).map(g=>actionButton("Retirer l'appartenance "+g,()=>change(a,"Retrait simulé de "+g,()=>a.groups=a.groups.filter(x=>x!==g))));if(a.enabled&&a.days>90)buttons.push(actionButton("Désactiver après validation fictive",()=>change(a,"Désactivation simulée du compte",()=>a.enabled=false)));if(a.enabled&&a.kind==="Compte de service"&&!a.rotation)buttons.push(actionButton("Marquer la gestion du secret comme validée",()=>change(a,"Gestion simulée du secret validée",()=>a.rotation=true)));$("actions").replaceChildren(...buttons);if(!buttons.length)$("actions").append(node("p","Aucune correction proposée par les règles de ce modèle."))}
+function renderIdentity(){let data=findings(accounts);$("identity-findings").replaceChildren(...data.map(x=>{let a=node("div");a.className="ad-finding";a.append(node("strong",x.severity+" · "+x.id+" · "+x.kind),node("p",x.reason));return a}));if(!data.length)$("identity-findings").append(node("p","Aucun écart selon les trois règles d'identité de cette simulation. Cela ne prouve pas une conformité globale."))}
+function renderAll(){renderList();renderAccount();renderIdentity();renderStats()}
+$("account-filter").addEventListener("change",renderList);$("search").addEventListener("input",renderList);
+$("reset-directory").addEventListener("click",()=>{accounts=cloneAccounts();selected=accounts[0].id;changes.push({account:"ANNUAIRE",action:"Réinitialisation simulée"});renderAll()});
+for(const c of controls){let l=node("label");l.className="check-control";let check=node("input");check.type="checkbox";check.id="gpo-"+c.id;check.checked=gpo[c.id];let span=node("span",c.title);l.append(check,span);$("gpo-controls").append(l);check.addEventListener("change",()=>{gpo[c.id]=check.checked;changes.push({account:"GPO",action:c.id+" : "+(check.checked?"satisfait":"à corriger")});renderGpo()})}
+function renderGpo(){$("gpo-findings").replaceChildren(...controls.map(c=>{let a=node("div");a.className="ad-finding";let t=node("strong",(gpo[c.id]?"Satisfait · ":"À revoir · ")+c.title);if(gpo[c.id])t.className="pass";a.append(t,node("p",c.why));return a}));renderStats()}
+function profile(secure){for(let c of controls){gpo[c.id]=secure||c.initial;$("gpo-"+c.id).checked=gpo[c.id]}changes.push({account:"GPO",action:secure?"Profil de référence appliqué (simulé)":"Configuration initiale restaurée"});renderGpo()}
+$("gpo-secure").addEventListener("click",()=>profile(true));$("gpo-reset").addEventListener("click",()=>profile(false));
+function renderEvents(){let f=$("event-filter").value,q=$("event-search").value.toLowerCase().trim(),rows=events.filter(v=>(f==="all"||String(v[1])===f)&&v.slice(2).join(" ").toLowerCase().includes(q));$("event-table").replaceChildren(...rows.map(v=>{let tr=node("tr");v.forEach(x=>tr.append(node("td",x)));return tr}));put("event-count",rows.length+" événement(s) sur "+events.length)}
+$("event-filter").addEventListener("change",renderEvents);$("event-search").addEventListener("input",renderEvents);
+$("decision-go").addEventListener("click",()=>{let v=$("decision").value;if(v==="")return put("decision-result","Choisissez une action.");decision={choice:Number(v),correct:v==="1"};put("decision-result",(decision.correct?"Correct. ":"À revoir. ")+"Vérifier le changement et l'identité, examiner les droits effectifs et escalader. Restaurer les droits attendus seulement après autorisation et conserver les preuves.")});
+checklist.forEach((t,i)=>{let l=node("label");l.className="check-control";let c=node("input");c.type="checkbox";c.checked=false;l.append(c,node("span",t));$("checklist").append(l);c.addEventListener("change",()=>{checks[i]=c.checked;put("check-progress",checks.filter(Boolean).length+"/"+checklist.length+" validés localement (auto-déclarés).")})});
+function report(){return {lab:"DOMSKY AD Security Lab",simulation:true,scope:"Appartenances et contrôles fictifs; aucune évaluation réelle AD",baseline:{privileged:initialAccounts.filter(a=>pathsFor(a).length).length,identityFindings:findings(initialAccounts).length,gpoPassed:controls.filter(c=>c.initial).length},current:stat(),accounts:accounts.map(a=>({...a,privilegePaths:pathsFor(a)})),identityFindings:findings(accounts),gpo:controls.map(c=>({id:c.id,title:c.title,declared:gpo[c.id]})),changes,eventDecision:decision,selfDeclaredChecklist:checklist.map((title,i)=>({title,checked:checks[i]}))}}
+$("export").addEventListener("click",()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(report(),null,2)],{type:"application/json"})),a=node("a");a.href=url;a.download="domsky-ad-audit-simulation.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+renderAll();renderGpo();renderEvents();
