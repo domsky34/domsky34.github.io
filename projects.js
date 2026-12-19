@@ -118,8 +118,9 @@ const projects = [
       "Cloud Security"
     ],
     "summary": "Conception et évaluation d'une architecture automatisée de gestion des incidents cloud.",
-    "context": "Projet de recherche : architecture automatisée pour détecter les menaces et accélérer les réponses.",
-    "evidence": "Publier un résumé, l'architecture et uniquement les résultats réellement mesurés et vérifiables."
+    "context": "Étude de conception de cinq playbooks AWS et évaluation analytique de six scénarios, sans déploiement expérimental.",
+    "evidence": "Architecture et comparaison des opérations documentées dans l’étude de cas ; validation sur laboratoire et mesures expérimentales à réaliser.",
+    "caseStudy": "projects/aws-incident-response.html"
   },
   {
     "id": 10,
