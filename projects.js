@@ -136,7 +136,8 @@ const projects = [
     ],
     "summary": "Contribution aux mesures de sécurisation des infrastructures hybrides.",
     "context": "Projet de formation : projet de sécurisation cloud hybride.",
-    "evidence": "Préciser le périmètre, les mesures retenues et les preuves anonymisées."
+    "evidence": "Architecture hybride de référence, matrice de flux fictive et contrôles à valider.",
+    "caseStudy": "projects/cloud-hybride-securite.html"
   },
   {
     "id": 11,
@@ -338,7 +339,8 @@ const projects = [
     ],
     "summary": "Étudier la résilience d'une infrastructure virtualisée.",
     "context": "Projet de formation : travaux haute disponibilité ESXi et PoC datacenter.",
-    "evidence": "Décrire les dépendances, les tests de basculement et les limites."
+    "evidence": "Architecture fictive, dimensionnement illustratif et protocole de validation HA.",
+    "caseStudy": "projects/infra-vmware-ha.html"
   },
   {
     "id": 26,
@@ -380,7 +382,8 @@ const projects = [
     ],
     "summary": "Visualiser les métriques et surveiller les ressources.",
     "context": "Projet de formation : travaux de supervision Zabbix et Grafana.",
-    "evidence": "Joindre des tableaux de bord anonymisés et un exemple de seuil d'alerte."
+    "evidence": "Chaîne de supervision, métriques synthétiques, seuils et tests proposés.",
+    "caseStudy": "projects/infra-zabbix-grafana.html"
   },
   {
     "id": 29,
@@ -505,7 +508,8 @@ const projects = [
     ],
     "summary": "Contribuer à la résilience des activités et à la reprise.",
     "context": "Projet de formation : travaux PRA/PCA.",
-    "evidence": "Joindre un exercice fictif documentant RTO/RPO et les dépendances."
+    "evidence": "BIA fictive, objectifs RTO/RPO et exercice pédagogique de reprise.",
+    "caseStudy": "projects/grc-pra-pca.html"
   },
   {
     "id": 38,
