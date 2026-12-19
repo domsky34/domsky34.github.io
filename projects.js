@@ -107,7 +107,8 @@ const projects = [
     ],
     "summary": "Étudier un incident à partir d'artefacts de laboratoire.",
     "context": "Le volet DFIR du parcours était partiel ; approfondissement prévu.",
-    "evidence": "Produire une chronologie d'exemple, un rapport et une chaîne de conservation."
+    "evidence": "Chronologie synthétique, registre de preuves et plan d’investigation ; TP à réaliser.",
+    "caseStudy": "projects/soc-investigation-dfir.html"
   },
   {
     "id": 9,
@@ -165,7 +166,8 @@ const projects = [
     ],
     "summary": "Gestion de comptes, licences et accès cloud.",
     "context": "Expérience en environnement IT : migration de comptes et administration de licences.",
-    "evidence": "Documenter un modèle d'administration et les scénarios d'accès sur données fictives."
+    "evidence": "Modèle fictif d’administration IAM et validation à réaliser.",
+    "caseStudy": "projects/cloud-entra-id.html"
   },
   {
     "id": 13,
@@ -286,7 +288,8 @@ const projects = [
     ],
     "summary": "Évaluer les écarts et prioriser les corrections sur une cible de test.",
     "context": "Volet vulnérabilités du parcours partiel, à compléter en laboratoire.",
-    "evidence": "Présenter les constats validés, la criticité et les corrections."
+    "evidence": "Plan d’audit, registre fictif et protocole de recontrôle ; laboratoire prévu.",
+    "caseStudy": "projects/audit-vulnerabilites.html"
   },
   {
     "id": 22,
@@ -442,7 +445,8 @@ const projects = [
     ],
     "summary": "Maintenir les services d'identité et d'infrastructure.",
     "context": "Expériences techniques : AD, GPO, DHCP et support des systèmes.",
-    "evidence": "Ajouter des procédures d'exploitation et un plan de test de services."
+    "evidence": "Architecture pédagogique, contrôles et cas de diagnostic fictif.",
+    "caseStudy": "projects/infra-windows-linux.html"
   },
   {
     "id": 33,
@@ -498,7 +502,8 @@ const projects = [
     ],
     "summary": "Étudier les obligations et écarts applicables à un scénario fictif.",
     "context": "Volet conformité partiel ; approfondissement prévu.",
-    "evidence": "Définir le périmètre et une matrice des écarts, sans revendiquer de certification."
+    "evidence": "Matrice illustrative des écarts et méthode de cadrage ; pas d’audit réglementaire réel.",
+    "caseStudy": "projects/grc-conformite.html"
   },
   {
     "id": 37,
@@ -555,6 +560,7 @@ const projects = [
     ],
     "summary": "Adapter les messages de prévention aux utilisateurs.",
     "context": "Projet de formation : travaux de sensibilisation.",
-    "evidence": "Joindre des supports génériques, un questionnaire et une méthode d'évaluation."
+    "evidence": "Support de prévention original, questionnaire et mesure proposée.",
+    "caseStudy": "projects/grc-sensibilisation.html"
   }
 ];
