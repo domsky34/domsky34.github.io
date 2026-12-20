@@ -448,8 +448,8 @@ const projects = [
       "Inventaire"
     ],
     "summary": "Suivre les incidents et les équipements informatiques.",
-    "context": "Expériences de support et travaux de projet de formation.",
-    "evidence": "Workflow de tickets, inventaire et priorisation fictifs.",
+    "context": "Exercice de formation documenté : création d’un ticket GLPI, prise en charge, passage en cours et rédaction de la solution dans une VM.",
+    "evidence": "Synthèse reformulée du dossier professionnel privé, exemples fictifs et critères de revalidation ; aucun ticket original ni délai de traitement publié.",
     "caseStudy": "projects/infra-glpi-itsm.html"
   },
   {
@@ -582,5 +582,163 @@ const projects = [
     "context": "Projet de formation : travaux de sensibilisation.",
     "evidence": "Support de prévention original, questionnaire et mesure proposée.",
     "caseStudy": "projects/grc-sensibilisation.html"
+  },
+  {
+    "id": 41,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Déploiement Windows automatisé par fichier de réponses",
+    "tags": [
+      "Windows",
+      "Unattend XML",
+      "Rufus"
+    ],
+    "summary": "Préparer une clé USB de démarrage et automatiser les options d’installation.",
+    "context": "Exercice de formation conduit en autonomie ; installation d’un poste Windows via support USB.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-windows-deploiement-usb.html"
+  },
+  {
+    "id": 42,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Assistance et configuration d’un poste à double écran",
+    "tags": [
+      "Windows",
+      "Support utilisateur",
+      "Diagnostic"
+    ],
+    "summary": "Résoudre un besoin utilisateur de poste multi-écrans.",
+    "context": "Assistance individuelle documentée, distincte d'une mission de support en entreprise.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-support-double-ecran.html"
+  },
+  {
+    "id": 43,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Téléphonie IP avec XiVO et MicroSIP",
+    "tags": [
+      "XiVO",
+      "MicroSIP",
+      "VoIP",
+      "VMware"
+    ],
+    "summary": "Configurer un utilisateur de téléphonie IP et son client logiciel.",
+    "context": "Exercice de formation en binôme sur environnement virtualisé.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-voip-xivo-microsip.html"
+  },
+  {
+    "id": 44,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Segmentation FortiGate et zone DMZ",
+    "tags": [
+      "FortiGate",
+      "DMZ",
+      "Firewall",
+      "Réseau"
+    ],
+    "summary": "Mettre en place trois zones réseau et des règles de flux en laboratoire.",
+    "context": "Exercice de formation en binôme avec un pare-feu virtuel, un poste client et un serveur de test.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-fortigate-dmz.html"
+  },
+  {
+    "id": 45,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Installation de TrueNAS sur VMware ESXi",
+    "tags": [
+      "TrueNAS",
+      "ESXi",
+      "Virtualisation",
+      "Stockage"
+    ],
+    "summary": "Déployer une appliance de stockage virtuelle sur un hyperviseur de type 1.",
+    "context": "Exercice de formation réalisé en autonomie.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-truenas-esxi.html"
+  },
+  {
+    "id": 46,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Active Directory — lecteur réseau et droits de partage",
+    "tags": [
+      "Active Directory",
+      "Windows Server",
+      "NTFS",
+      "SMB"
+    ],
+    "summary": "Associer un partage réseau personnel à un profil d’utilisateur du domaine.",
+    "context": "Exercice de formation en autonomie sur domaine Windows virtualisé.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-ad-lecteur-reseau.html"
+  },
+  {
+    "id": 47,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Configuration d’un serveur de transfert vsftpd sous Linux",
+    "tags": [
+      "Linux",
+      "vsftpd",
+      "Permissions",
+      "FileZilla"
+    ],
+    "summary": "Configurer des accès de transfert localisés et des permissions de répertoire.",
+    "context": "Exercice de formation en autonomie, sur un serveur Linux virtualisé.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-linux-vsftpd.html"
+  },
+  {
+    "id": 48,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Déploiement réseau Windows avec WDS et PXE",
+    "tags": [
+      "WDS",
+      "PXE",
+      "DHCP",
+      "Windows Server"
+    ],
+    "summary": "Préparer un service de démarrage réseau pour un poste client de laboratoire.",
+    "context": "Exercice de formation en autonomie sur machines virtuelles.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-wds-pxe.html"
+  },
+  {
+    "id": 49,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "VPN client-to-site avec pfSense et OpenVPN",
+    "tags": [
+      "pfSense",
+      "OpenVPN",
+      "VPN",
+      "PKI"
+    ],
+    "summary": "Préparer un accès distant par tunnel VPN avec certificats et filtrage.",
+    "context": "Exercice de formation en autonomie sur environnement de laboratoire.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-pfsense-openvpn.html"
+  },
+  {
+    "id": 50,
+    "category": "Infra",
+    "status": "parcours",
+    "title": "Supervision d’infrastructure avec PRTG et SNMP",
+    "tags": [
+      "PRTG",
+      "SNMP",
+      "Supervision",
+      "Windows Server"
+    ],
+    "summary": "Préparer un serveur de supervision et l’intégration d’un poste Windows.",
+    "context": "Exercice de formation en autonomie dans un réseau de laboratoire.",
+    "evidence": "Synthèse du dossier professionnel privé : opérations documentées, résultat déclaré, limites et critères de revalidation. Aucune capture originale publiée.",
+    "caseStudy": "projects/infra-prtg-snmp.html"
   }
 ];
