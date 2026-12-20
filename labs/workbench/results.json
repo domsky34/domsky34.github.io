@@ -1,0 +1,510 @@
+{
+  "referenceCases": 40,
+  "additionalChecks": 8,
+  "results": [
+    {
+      "id": 1,
+      "title": "Détection sur journaux",
+      "result": {
+        "alerts": [
+          "demo"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Routage SOC/SOAR",
+      "result": {
+        "routes": [
+          {
+            "id": "A1",
+            "queue": "escalade",
+            "minutes": 15
+          },
+          {
+            "id": "A2",
+            "queue": "triage",
+            "minutes": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "Consolidation de dossiers incidents",
+      "result": {
+        "unique": 2,
+        "types": [
+          {
+            "value": "domain",
+            "count": 1
+          },
+          {
+            "value": "hash",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "Triage de courriel",
+      "result": {
+        "flags": [
+          "reply-to différent",
+          "SPF non validé",
+          "extension à examiner : invoice.zip"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Normalisation de journaux",
+      "result": {
+        "events": [
+          {
+            "time": "2026-01-02T09:00:00.000Z",
+            "level": "warn"
+          },
+          {
+            "time": "2026-01-02T09:05:00.000Z",
+            "level": "info"
+          }
+        ],
+        "levels": [
+          {
+            "value": "warn",
+            "count": 1
+          },
+          {
+            "value": "info",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "title": "Évaluateur de règle de détection",
+      "result": {
+        "matches": [
+          2
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Matrice ATT&CK",
+      "result": {
+        "coverage": 66.67,
+        "covered": [
+          "T1078",
+          "T1110"
+        ],
+        "gaps": [
+          "T1059"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "Chronologie DFIR",
+      "result": {
+        "timeline": [
+          {
+            "time": "2026-01-02T09:01:00.000Z",
+            "source": "auth",
+            "detail": "login"
+          },
+          {
+            "time": "2026-01-02T09:04:00.000Z",
+            "source": "endpoint",
+            "detail": "file"
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "title": "Chronométrie réponse cloud",
+      "result": {
+        "detectionMinutes": 12,
+        "containmentAfterDetectionMinutes": 23
+      }
+    },
+    {
+      "id": 10,
+      "title": "Inventaire cloud hybride",
+      "result": {
+        "inventory": [
+          {
+            "value": "local",
+            "count": 1
+          },
+          {
+            "value": "cloud",
+            "count": 1
+          }
+        ],
+        "unassigned": [
+          "BUCKET1"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "title": "Diff de configuration déclarative",
+      "result": {
+        "changes": [
+          {
+            "property": "encryption",
+            "expected": true,
+            "observed": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "title": "Revue d'identités Entra",
+      "result": {
+        "mfaReview": [
+          "TEST-A"
+        ],
+        "guestReview": [
+          "TEST-G"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "title": "Tri de findings cloud",
+      "result": {
+        "priority": [
+          "F2"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "title": "Routeur d'événements",
+      "result": {
+        "dispatch": [
+          "1"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "title": "Contrôle de pipeline CI",
+      "result": {
+        "release": false,
+        "blocked": [
+          "scan",
+          "approval"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "title": "Revue de conteneurs",
+      "result": {
+        "findings": [
+          "api: privileged",
+          "api: root",
+          "api: mémoire non limitée"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "title": "Audit des privilèges indirects",
+      "result": {
+        "findings": [
+          [
+            "TEST",
+            "Support",
+            "Admins"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "title": "Cartographie de relations",
+      "result": {
+        "path": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "title": "Comparateur de paramètres GPO",
+      "result": {
+        "deviations": [
+          {
+            "setting": "screenLockMinutes",
+            "expected": 10,
+            "actual": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "title": "Analyse de campagne de sensibilisation",
+      "result": {
+        "reportRate": 37,
+        "clickRate": 8
+      }
+    },
+    {
+      "id": 21,
+      "title": "Priorisation de vulnérabilités",
+      "result": {
+        "ranking": [
+          {
+            "id": "V2",
+            "priority": 24
+          },
+          {
+            "id": "V1",
+            "priority": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "title": "Analyse de headers HTTP copiés",
+      "result": {
+        "missing": [
+          "content-security-policy",
+          "strict-transport-security"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "title": "Contrôle de périmètre d'audit",
+      "result": {
+        "allowed": [
+          "VM-DEMO"
+        ],
+        "rejected": [
+          "OUTSIDE"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "title": "Analyse de flux exportés",
+      "result": {
+        "protocols": [
+          {
+            "protocol": "TCP",
+            "bytes": 1500
+          },
+          {
+            "protocol": "UDP",
+            "bytes": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "title": "Calcul de capacité N-1 VMware",
+      "result": {
+        "remainingGiB": 64,
+        "marginGiB": -6
+      }
+    },
+    {
+      "id": 26,
+      "title": "Calcul du quorum",
+      "result": {
+        "needed": 2,
+        "quorum": true
+      }
+    },
+    {
+      "id": 27,
+      "title": "Capacité ZFS par groupes miroir",
+      "result": {
+        "rawGB": 5000,
+        "usableGB": 2000
+      }
+    },
+    {
+      "id": 28,
+      "title": "Agrégation de supervision",
+      "result": {
+        "average": 55,
+        "max": 90,
+        "breaches": 1
+      }
+    },
+    {
+      "id": 29,
+      "title": "Matrice de flux réseau",
+      "result": {
+        "decisions": [
+          {
+            "from": "LAN",
+            "to": "DMZ",
+            "service": "HTTPS",
+            "decision": "allow"
+          },
+          {
+            "from": "DMZ",
+            "to": "LAN",
+            "service": "SSH",
+            "decision": "deny"
+          }
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "title": "Inventaire de pairs VPN",
+      "result": {
+        "duplicates": [
+          {
+            "value": "192.0.2.1",
+            "count": 2
+          }
+        ],
+        "missingKeys": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "title": "File de tickets GLPI",
+      "result": {
+        "queue": [
+          11,
+          10
+        ],
+        "overdue": [
+          10
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "title": "Inventaire de correctifs",
+      "result": {
+        "review": [
+          "LINUX-DEMO"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "title": "Contrôle de politique SSI",
+      "result": {
+        "coverage": 33.33,
+        "missing": [
+          "backup",
+          "logging"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "title": "Calcul de maturité pondérée",
+      "result": {
+        "score": 2.67
+      }
+    },
+    {
+      "id": 35,
+      "title": "Registre de risques",
+      "result": {
+        "ranking": [
+          {
+            "id": "R2",
+            "score": 20
+          },
+          {
+            "id": "R1",
+            "score": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "title": "Matrice de conformité interne",
+      "result": {
+        "counts": [
+          {
+            "value": "ok",
+            "count": 1
+          },
+          {
+            "value": "gap",
+            "count": 1
+          },
+          {
+            "value": "na",
+            "count": 1
+          }
+        ],
+        "rate": 50
+      }
+    },
+    {
+      "id": 37,
+      "title": "Contrôle de reprise RTO/RPO",
+      "result": {
+        "rtoMet": true,
+        "rpoMet": false
+      }
+    },
+    {
+      "id": 38,
+      "title": "Indicateurs RSSI",
+      "result": {
+        "monitoringRate": 75,
+        "overdueRate": 25
+      }
+    },
+    {
+      "id": 39,
+      "title": "Journal de gestion de crise",
+      "result": {
+        "timeline": [
+          {
+            "time": "2026-01-02T10:05:00.000Z",
+            "decision": "ouverture dossier",
+            "owner": ""
+          },
+          {
+            "time": "2026-01-02T10:15:00.000Z",
+            "decision": "réunion",
+            "owner": "coordination"
+          }
+        ],
+        "unassigned": [
+          "ouverture dossier"
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "title": "Évaluation de formation cyber",
+      "result": {
+        "before": 60,
+        "after": 90,
+        "gainPoints": 30
+      }
+    }
+  ]
+}

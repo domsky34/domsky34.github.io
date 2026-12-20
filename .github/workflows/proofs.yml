@@ -4,10 +4,12 @@ on:
     branches: [main]
     paths:
       - 'labs/proofs/**'
+      - 'labs/workbench/**'
       - '.github/workflows/proofs.yml'
   pull_request:
     paths:
       - 'labs/proofs/**'
+      - 'labs/workbench/**'
       - '.github/workflows/proofs.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +31,9 @@ jobs:
         run: |
           python3 audit.py --output /tmp/domsky-proof-results.json
           cmp results.json /tmp/domsky-proof-results.json
+
+      - name: Verify 40 workbench tools
+        working-directory: .
+        run: |
+          node labs/workbench/test.mjs > /tmp/domsky-workbench-results.json
+          cmp labs/workbench/results.json /tmp/domsky-workbench-results.json

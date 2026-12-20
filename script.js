@@ -17,6 +17,7 @@ function openProject(p,button){
  detail.append(create("h3","","Problématique"),create("p","",p.summary),create("h3","","Contexte et contribution"),create("p","",p.context),create("h3","","Documentation et preuves à réunir"),create("p","",p.evidence));
  detail.append(create("p","notice",p.status==="parcours"?"Fiche issue du parcours : étude disponible ; vérifier les contributions et preuves dans chaque fiche.":"Projet prévu ou à approfondir : aucune réalisation ni résultat n'est revendiqué."));
  if(p.caseStudy){const link=create("a","primary","Lire l’étude de cas complète ↗");link.href=p.caseStudy;detail.append(link);}
+ if(p.id<=40){const tool=create("a","secondary","Exécuter l’outil associé ↗");tool.href="labs/workbench/index.html?id="+p.id;detail.append(tool);}
  dialog.showModal();document.querySelector("#close").focus();
 }
 function render(){
@@ -28,7 +29,7 @@ function render(){
   const b=create("button","project");b.type="button";
   const top=create("div","project-top");top.append(create("span","category",labels[p.category]),create("span","state "+p.status,statusLabels[p.status]));
   b.append(top,create("h3","",p.title),create("p","",p.summary),taglist(p),create("span","open-label","Ouvrir la fiche ↗"));
-  if(p.caseStudy)b.querySelector(".open-label").textContent="Ouvrir l’aperçu ↗";
+  if(p.caseStudy)b.querySelector(".open-label").textContent=p.id<=40?"Étude et outil exécutable ↗":"Ouvrir l’aperçu ↗";
   b.addEventListener("click",()=>openProject(p,b));grid.append(b);
  }
  if(!items.length)grid.append(create("p","empty","Aucun projet trouvé. Essaie un autre mot-clé ou filtre."));
