@@ -1,0 +1,64 @@
+{
+  "groups": {
+    "Domain Admins": [],
+    "Enterprise Admins": [],
+    "Support-L2": [
+      "Domain Admins"
+    ],
+    "Operations": [
+      "Support-L2"
+    ],
+    "Users": []
+  },
+  "privileged_groups": [
+    "Domain Admins",
+    "Enterprise Admins"
+  ],
+  "accounts": [
+    {
+      "id": "DEMO-ADMIN",
+      "enabled": true,
+      "approved_privilege": true,
+      "days_inactive": 1,
+      "groups": [
+        "Domain Admins"
+      ]
+    },
+    {
+      "id": "DEMO-SUPPORT",
+      "enabled": true,
+      "approved_privilege": false,
+      "days_inactive": 3,
+      "groups": [
+        "Operations"
+      ]
+    },
+    {
+      "id": "DEMO-LEGACY",
+      "enabled": true,
+      "approved_privilege": false,
+      "days_inactive": 142,
+      "groups": [
+        "Users"
+      ]
+    },
+    {
+      "id": "DEMO-ARCHIVE",
+      "enabled": false,
+      "approved_privilege": false,
+      "days_inactive": 200,
+      "groups": [
+        "Domain Admins"
+      ]
+    },
+    {
+      "id": "DEMO-USER",
+      "enabled": true,
+      "approved_privilege": false,
+      "days_inactive": 2,
+      "groups": [
+        "Users"
+      ]
+    }
+  ]
+}

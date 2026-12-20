@@ -1,0 +1,144 @@
+{
+  "scope": "Offline synthetic fixtures only; no SIEM, directory, or cloud deployment tested",
+  "soc": {
+    "events": 13,
+    "alerts": [
+      {
+        "rule": "AUTH_BURST",
+        "event_id": "a4",
+        "evidence_ids": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4"
+        ],
+        "level": "review"
+      },
+      {
+        "rule": "SUCCESS_AFTER_BURST",
+        "event_id": "a5",
+        "evidence_ids": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5"
+        ],
+        "level": "high-review"
+      },
+      {
+        "rule": "GROUP_CHANGE_REVIEW",
+        "event_id": "c1",
+        "evidence_ids": [
+          "c1"
+        ],
+        "level": "high-review"
+      },
+      {
+        "rule": "GROUP_CHANGE_REVIEW",
+        "event_id": "c3",
+        "evidence_ids": [
+          "c3"
+        ],
+        "level": "review"
+      }
+    ]
+  },
+  "ad": {
+    "findings": [
+      {
+        "rule": "UNAPPROVED_PRIVILEGE",
+        "account": "DEMO-SUPPORT",
+        "paths": [
+          [
+            "DEMO-SUPPORT",
+            "Operations",
+            "Support-L2",
+            "Domain Admins"
+          ]
+        ]
+      },
+      {
+        "rule": "STALE_ENABLED_ACCOUNT",
+        "account": "DEMO-LEGACY"
+      }
+    ]
+  },
+  "cloud": {
+    "findings": [
+      {
+        "profile": "DEMO-NEEDS-REVIEW",
+        "rule": "PUBLIC_ACCESS_BLOCK_NOT_DECLARED"
+      },
+      {
+        "profile": "DEMO-NEEDS-REVIEW",
+        "rule": "MANAGEMENT_LOGGING_NOT_DECLARED"
+      },
+      {
+        "profile": "DEMO-NEEDS-REVIEW",
+        "rule": "WILDCARD_ACTION_REVIEW"
+      }
+    ]
+  },
+  "dfir": {
+    "files": [
+      {
+        "name": "auth-demo.log",
+        "status": "match",
+        "expected": "a55d73047e7abb750f991963fb62a0ef53fa79d18d09221ca92c29ff8e0cd2a5",
+        "actual": "a55d73047e7abb750f991963fb62a0ef53fa79d18d09221ca92c29ff8e0cd2a5"
+      },
+      {
+        "name": "endpoint-demo.log",
+        "status": "match",
+        "expected": "eeb4f29854ba64a7bb22539661c663371d078a6d65b65f7613cdc6ea682b4910",
+        "actual": "eeb4f29854ba64a7bb22539661c663371d078a6d65b65f7613cdc6ea682b4910"
+      },
+      {
+        "name": "network-demo.log",
+        "status": "match",
+        "expected": "02a8bd6002c67b2aafa96ff0a2a11c0e6074c80d9c207782a82398266e5406e1",
+        "actual": "02a8bd6002c67b2aafa96ff0a2a11c0e6074c80d9c207782a82398266e5406e1"
+      }
+    ],
+    "timeline": [
+      {
+        "name": "auth-demo.log",
+        "line": 1,
+        "source_time": "2026-01-15T08:12:04Z",
+        "utc": "2026-01-15T08:12:04+00:00",
+        "observation": "event=4625 user=DEMO-USER source=198.51.100.24 outcome=failure"
+      },
+      {
+        "name": "auth-demo.log",
+        "line": 2,
+        "source_time": "2026-01-15T08:15:33Z",
+        "utc": "2026-01-15T08:15:33+00:00",
+        "observation": "event=4624 user=DEMO-USER source=198.51.100.24 outcome=success"
+      },
+      {
+        "name": "endpoint-demo.log",
+        "line": 1,
+        "source_time": "2026-01-15T09:17:12+01:00",
+        "utc": "2026-01-15T08:17:12+00:00",
+        "observation": "host=WIN-DEMO action=file_read object=DEMO-REPORT.TXT"
+      },
+      {
+        "name": "endpoint-demo.log",
+        "line": 2,
+        "source_time": "2026-01-15T09:19:11+01:00",
+        "utc": "2026-01-15T08:19:11+00:00",
+        "observation": "host=WIN-DEMO action=archive_created object=DEMO-ARCHIVE.ZIP"
+      },
+      {
+        "name": "network-demo.log",
+        "line": 1,
+        "source_time": "2026-01-15T08:20:45Z",
+        "utc": "2026-01-15T08:20:45+00:00",
+        "observation": "src=192.0.2.10 dst=203.0.113.8 direction=outbound bytes=18432 protocol=TLS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "files": [
+    {
+      "name": "auth-demo.log",
+      "sha256": "a55d73047e7abb750f991963fb62a0ef53fa79d18d09221ca92c29ff8e0cd2a5"
+    },
+    {
+      "name": "endpoint-demo.log",
+      "sha256": "eeb4f29854ba64a7bb22539661c663371d078a6d65b65f7613cdc6ea682b4910"
+    },
+    {
+      "name": "network-demo.log",
+      "sha256": "02a8bd6002c67b2aafa96ff0a2a11c0e6074c80d9c207782a82398266e5406e1"
+    }
+  ]
+}

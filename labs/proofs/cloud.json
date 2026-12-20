@@ -1,0 +1,22 @@
+{
+  "profiles": [
+    {
+      "id": "DEMO-REFERENCE",
+      "storage_public_access_block": true,
+      "management_events_logged": true,
+      "admin_mfa": true,
+      "identity_actions": [
+        "s3:GetObject"
+      ]
+    },
+    {
+      "id": "DEMO-NEEDS-REVIEW",
+      "storage_public_access_block": false,
+      "management_events_logged": false,
+      "admin_mfa": true,
+      "identity_actions": [
+        "s3:*"
+      ]
+    }
+  ]
+}

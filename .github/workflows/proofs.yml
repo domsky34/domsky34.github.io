@@ -1,0 +1,31 @@
+name: DOMSKY reproducible security labs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'labs/proofs/**'
+      - '.github/workflows/proofs.yml'
+  pull_request:
+    paths:
+      - 'labs/proofs/**'
+      - '.github/workflows/proofs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: labs/proofs
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        run: python3 -m unittest -v test_audit.py
+      - name: Reproduce checked-in result
+        run: |
+          python3 audit.py --output /tmp/domsky-proof-results.json
+          cmp results.json /tmp/domsky-proof-results.json
